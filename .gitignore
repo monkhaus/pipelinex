@@ -1,0 +1,13 @@
+git init -b main
+cat << 'EOF' > .gitignore
+.env
+.env.*
+*.key
+*.pem
+.cache/
+tmp/
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc
+EOF
