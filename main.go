@@ -50,7 +50,7 @@ func run(dir string, input []byte) error {
 	for i, stage := range stages {
 		output, err := executeStage(stage, data)
 		if err != nil {
-			return fmt.Errorf("[EP %03d] %s failed: %w", stage.Number, stage.Name, err)
+			return fmt.Errorf("[EP %04d] %s failed: %w", stage.Number, stage.Name, err)
 		}
 
 		isLatest := i == len(stages)-1
@@ -108,7 +108,7 @@ func parseStageNumber(filename string) (int, error) {
 		i++
 	}
 	if i == 0 {
-		return 0, fmt.Errorf("must start with a numeric episode prefix (e.g. 001_seed.sh)")
+		return 0, fmt.Errorf("must start with a numeric episode prefix (e.g. 0001_seed.sh)")
 	}
 	return strconv.Atoi(filename[:i])
 }
@@ -137,10 +137,10 @@ func renderPeek(stage Stage, output []byte, isLatest bool) {
 
 	if isLatest {
 		fmt.Fprintf(os.Stderr, "%s========================================================================%s\n", color, colorReset)
-		fmt.Fprintf(os.Stderr, "%s★ [EP %03d] %s%s\n", color, stage.Number, stage.Name, colorReset)
+		fmt.Fprintf(os.Stderr, "%s★ [EP %04d] %s%s\n", color, stage.Number, stage.Name, colorReset)
 		fmt.Fprintf(os.Stderr, "%s========================================================================%s\n", color, colorReset)
 	} else {
-		fmt.Fprintf(os.Stderr, "%s[EP %03d] %s%s\n", color, stage.Number, stage.Name, colorReset)
+		fmt.Fprintf(os.Stderr, "%s[EP %04d] %s%s\n", color, stage.Number, stage.Name, colorReset)
 	}
 
 	trimmed := strings.TrimRight(string(output), "\r\n")

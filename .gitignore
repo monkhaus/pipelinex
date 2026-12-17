@@ -1,13 +1,14 @@
-git init -b main
-cat << 'EOF' > .gitignore
+# Compiled Go binary & test artifacts
+/px
+*.exe
+*.test
+*.out
+
+# Environment & secrets (for future API stages)
 .env
 .env.*
-*.key
-*.pem
-.cache/
-tmp/
+
+# Temp files & OS noise
 *.tmp
+*.log
 .DS_Store
-__pycache__/
-*.pyc
-EOF
