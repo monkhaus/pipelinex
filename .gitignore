@@ -1,5 +1,6 @@
 # Compiled Go binary & test artifacts
 /px
+*px
 *.exe
 *.test
 *.out
